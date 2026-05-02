@@ -13,7 +13,12 @@ public class WebClientConfiguration {
     }
     
     @Bean
-    public WebClient webClient(WebClient.Builder builder){
+    public WebClient weatherWebClient(WebClient.Builder builder){
         return builder.baseUrl("https://api.open-meteo.com").build();
+    }
+    
+    @Bean
+    public WebClient cityCoordinatesWebClient(WebClient.Builder builder){
+        return builder.baseUrl("https://geocoding-api.open-meteo.com").build();
     }
 }

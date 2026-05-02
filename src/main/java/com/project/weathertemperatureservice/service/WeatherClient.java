@@ -1,6 +1,7 @@
 package com.project.weathertemperatureservice.service;
 
 import com.project.weathertemperatureservice.DTO.WeatherDTO;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
@@ -9,13 +10,14 @@ import reactor.core.publisher.Mono;
 public class WeatherClient {
     private final WebClient webClient;
     
-    public WeatherClient(WebClient webClient) {
+    public WeatherClient(@Qualifier("weatherWebClient") WebClient webClient) {
         this.webClient = webClient;
     }
         
-        public Mono<WeatherDTO> getWeatherInWroclaw(){
+        public Mono<WeatherDTO> getWeather(double latitude, double longitude){
             return webClient.get()
-                    .uri("/v1/forecast?latitude=51.1&longitude=17.0333&current=temperature_2m")
+                    .uri("/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m", latitude,
+                            longitude)
                     .retrieve()
                     .bodyToMono(WeatherDTO.class);
     }

@@ -1,5 +1,5 @@
-src/test/java/com/project/weathertemperatureservice/service/TemperatureCategoryTest.java
-src/test/java/com/project/weathertemperatureservice/service/WeatherServiceTest.java
+src/main/resources/templates/index.html
+src/main/java/com/project/weathertemperatureservice/controller
 
 
 HELP.md
