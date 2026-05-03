@@ -23,7 +23,9 @@ public class WeatherService {
         return getCoordinatesForCity(city)
                 .flatMap(cityCoordinatesDTO -> {
                     if (!cityCoordinatesDTO.name().equals(city)) {
-                        return Mono.error(new CityNotFound("Your city "+city+" not found. Instead, "+ cityCoordinatesDTO.name()+" was found."));
+                        return Mono.error(new CityNotFound("This error comes from " +
+                                "getCurrentTemperatureAndAssessCategory(). Your city "+city+" was not found. " +
+                                "Instead, "+ cityCoordinatesDTO.name()+" was found."));
                     }
 
                     return weatherClient.getWeather(cityCoordinatesDTO.latitude(), cityCoordinatesDTO.longitude())
@@ -42,6 +44,9 @@ public class WeatherService {
     public Mono<CityCoordinatesDTO> getCoordinatesForCity(String city) {
         return cityCoordinateClient.getCityCoordinatesAPI(city)
                                    .map((geoCodingDTO -> {
+                                       if (geoCodingDTO.results() == null || geoCodingDTO.results().isEmpty()) {
+                                       throw new CityNotFound("This error comes from getCoordinatesForCity(). City: "+city+" not found.");
+                                   }
                                        CityCoordinatesDTO coordinates = geoCodingDTO.results().getFirst();
                                        return new CityCoordinatesDTO(coordinates.latitude(), coordinates.longitude(),
                                                coordinates.name());
