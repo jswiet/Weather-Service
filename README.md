@@ -43,3 +43,16 @@ String category = "Warm";
 ```
 then use Mockito to mock dependencies (`WeatherClient`, `TemperatureCategory`) and use DTOs. As a result, I would verify 
 whether actual output matches the expected results.
+
+---
+## How to run
+To access the __Weather Temperature Service__, use the Lambda Function URL:
+[https://ea57tfdrvmwlarttqdxgupwx5e0ryyyy.lambda-url.eu-north-1.on.aws](https://ea57tfdrvmwlarttqdxgupwx5e0ryyyy.lambda-url.eu-north-1.on.aws)
+
+### How to use
+To invoke the function and get a result from Weather Temperature Service, use the **GET** method with the following path:  
+`/weather/{city}`
+
+![Example of GET
+
+### Example: method with parameter](doc/Task3/ResultCity1.jpg)

@@ -25,9 +25,8 @@ public class WeatherService {
                     if (!cityCoordinatesDTO.name().equals(city)) {
                         return Mono.error(new CityNotFound("Your city "+city+" not found. Instead, "+ cityCoordinatesDTO.name()+" was found."));
                     }
-                    double latitude = cityCoordinatesDTO.latitude();
-                    double longitude = cityCoordinatesDTO.longitude();
-                    return weatherClient.getWeather(latitude, longitude)
+
+                    return weatherClient.getWeather(cityCoordinatesDTO.latitude(), cityCoordinatesDTO.longitude())
                                         .map(weatherDTO -> {
                                             double temperature = weatherDTO.current().temperature_2m();
                                             String category = assessTemperatureCategory(temperature);
