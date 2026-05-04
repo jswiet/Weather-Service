@@ -75,7 +75,7 @@ code in at least three places:
 3. __In the latter case__, update new `WeatherClient` reference in the `getCurrentTemperatureAndAssessCategory()` method of 
    `WeatherService`.
 
-In a worst-case scenario, if a new API uses different JSON nesting or field names, I would also need to 
+In a worst-case scenario, if a new API uses different JSON nesting or field names, I would also need to:
 4. Create new DTO. 
 5. Manually map it to variable `double temperature` in the `getCurrentTemperatureAndAssessCategory()` method.
 

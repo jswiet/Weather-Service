@@ -18,7 +18,7 @@ public class WeatherController {
     }
     
     @GetMapping("/weather/{city}")
-    public Mono<TemperatureResponseDTO> weatherInWroclaw(@PathVariable("city") String city) {
+    public Mono<TemperatureResponseDTO> checkWeatherInCity(@PathVariable("city") String city) {
         return weatherService.getCurrentTemperatureAndAssessCategory(city);
     }
     
