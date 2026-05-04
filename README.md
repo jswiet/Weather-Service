@@ -76,6 +76,7 @@ code in at least three places:
    `WeatherService`.
 
 In a worst-case scenario, if a new API uses different JSON nesting or field names, I would also need to:
+
 4. Create new DTO. 
 5. Manually map it to variable `double temperature` in the `getCurrentTemperatureAndAssessCategory()` method.
 
